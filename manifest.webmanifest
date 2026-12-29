@@ -1,0 +1,19 @@
+{
+  "name": "軟爪守夜",
+  "short_name": "軟爪守夜",
+  "description": "一隻圓滾滾的奶油貓，在暖窩裡守過搗蛋鬼的夜晚。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3d7b0",
+  "theme_color": "#f3d7b0",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f3d7b0" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="description" content="軟爪守夜：一隻圓滾滾的奶油貓，在暖窩裡守過搗蛋鬼的夜晚。" />
+    <meta property="og:title" content="軟爪守夜" />
+    <meta property="og:image" content="/soft-paw-play/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>軟爪守夜</title>
+    <script type="module" crossorigin src="/soft-paw-play/assets/index-BpWO6dzX.js"></script>
+    <link rel="stylesheet" crossorigin href="/soft-paw-play/assets/index-JTh58Wbz.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" aria-label="軟爪守夜遊戲畫面"></canvas>
+
+      <div id="hud" class="hud hidden" aria-live="polite">
+        <div class="hud-top">
+          <div class="bars">
+            <div class="bar hp"><i id="hp-fill"></i><span id="hp-text">100 / 100</span></div>
+            <div class="bar xp"><i id="xp-fill"></i><span id="xp-text">經驗</span></div>
+          </div>
+          <button id="btn-pause" class="icon-btn" type="button" aria-label="暫停">暫停</button>
+        </div>
+        <div class="hud-meta">
+          <span id="hud-level">等級 1</span>
+          <span id="hud-timer">00:00</span>
+          <span id="hud-kills">擊退 0</span>
+        </div>
+        <div id="boss-wrap" class="boss-wrap hidden">
+          <span>巨大吸塵器</span>
+          <div class="bar boss"><i id="boss-fill"></i></div>
+        </div>
+      </div>
+
+      <section id="screen-menu" class="screen">
+        <div class="panel menu-panel">
+          <p class="eyebrow">暖窩夜巡</p>
+          <h1>軟爪守夜</h1>
+          <canvas id="menu-cat" width="160" height="160" aria-label="目前裝備的軟爪"></canvas>
+          <p class="lead">圓滾滾的奶油貓，守過搗蛋鬼的十分鐘。</p>
+          <div class="stat-row currency-row">
+            <div><b id="menu-coins">0</b><span>金幣</span></div>
+            <div><b id="menu-diamonds">0</b><span>鑽石</span></div>
+          </div>
+          <div class="stat-row">
+            <div><b id="menu-best">00:00</b><span>最佳時間</span></div>
+            <div><b id="menu-kills">0</b><span>最佳擊退</span></div>
+          </div>
+          <button id="btn-start" class="primary" type="button">開始守夜</button>
+          <button id="btn-checkin" class="secondary" type="button">每日簽到</button>
+          <button id="btn-hangar" class="secondary" type="button">貓窩強化</button>
+          <button id="btn-skins" class="secondary" type="button">衣櫃收藏</button>
+          <button id="btn-settings" class="ghost" type="button">設定</button>
+          <button id="btn-credits" class="ghost" type="button">製作與版權</button>
+          <p class="hint">手機：按住畫面拖曳移動。電腦：WASD 或滑鼠拖曳。</p>
+          <p class="copyright">© 2026 [OWNER NAME]. All rights reserved.</p>
+        </div>
+      </section>
+
+      <section id="screen-checkin" class="screen hidden">
+        <div class="panel">
+          <p class="eyebrow">每日獎勵</p>
+          <h2>七日簽到</h2>
+          <p class="muted">每天可領一次鑽石。獎勵逐日增加，第 7 天最多。缺席不會重置進度。</p>
+          <p class="muted">目前鑽石 <b id="checkin-diamonds">0</b></p>
+          <div id="checkin-grid" class="checkin-grid"></div>
+          <button id="btn-claim-checkin" class="primary" type="button">領取今日獎勵</button>
+          <button id="btn-checkin-back" class="secondary" type="button">返回</button>
+        </div>
+      </section>
+
+      <section id="screen-skins" class="screen hidden">
+        <div class="panel skins-panel">
+          <div class="skins-top">
+            <div>
+              <p class="eyebrow">衣櫃</p>
+              <h2>軟爪收藏</h2>
+            </div>
+            <div class="diamond-pill">鑽石 <b id="skins-diamonds">0</b></div>
+          </div>
+          <canvas id="skin-preview" width="200" height="200" aria-label="目前搭配預覽"></canvas>
+          <div id="slot-row" class="slot-row"></div>
+          <p id="look-bonus" class="muted"></p>
+          <div class="slot-tabs" role="tablist">
+            <button id="tab-outfit" class="slot-tab" type="button" data-slot="outfit">衣服</button>
+            <button id="tab-hat" class="slot-tab" type="button" data-slot="hat">帽子</button>
+            <button id="tab-weapon" class="slot-tab" type="button" data-slot="weapon">武器</button>
+          </div>
+          <div id="skin-grid" class="skin-grid"></div>
+          <p id="skin-detail-name" class="item-name">奶油圍兜</p>
+          <p id="skin-detail-blurb" class="muted"></p>
+          <p id="skin-detail-lock" class="lock-note"></p>
+          <p id="item-bonus" class="muted"></p>
+          <div class="wardrobe-actions">
+            <button id="btn-skin-action" class="primary" type="button">裝備</button>
+            <button id="btn-skins-back" class="secondary" type="button">返回</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-credits" class="screen hidden">
+        <div class="panel">
+          <h2>製作與版權</h2>
+          <p class="muted">《軟爪守夜》為原創作品。名稱、程式、畫面、音效與其他素材的著作權均屬權利人所有。</p>
+          <ul class="credit-list">
+            <li>畫面：Canvas 程式繪製的原創圖形</li>
+            <li>音效：WebAudio 即時合成</li>
+            <li>圖示與分享圖：本專案自行製作</li>
+            <li>字型：使用裝置系統字型，未內嵌字型檔</li>
+          </ul>
+          <p class="copyright">© 2026 [OWNER NAME]. All rights reserved.</p>
+          <p class="muted">未經書面許可，不得複製、散布或修改。</p>
+          <button id="btn-credits-back" class="secondary" type="button">返回</button>
+        </div>
+      </section>
+
+      <section id="screen-hangar" class="screen hidden">
+        <div class="panel">
+          <h2>貓窩強化</h2>
+          <p class="muted">金幣 <b id="hangar-coins">0</b>　鑽石 <b id="hangar-diamonds">0</b>　永久強化，下一局生效。</p>
+          <div id="hangar-list" class="hangar-list"></div>
+          <button id="btn-hangar-back" class="secondary" type="button">返回</button>
+        </div>
+      </section>
+
+      <section id="screen-settings" class="screen hidden">
+        <div class="panel">
+          <h2>設定</h2>
+          <label class="toggle"><input id="opt-mute" type="checkbox" /> 靜音</label>
+          <label class="toggle"><input id="opt-shake" type="checkbox" checked /> 畫面震動</label>
+          <div class="shop-block">
+            <h3>商店（預留接口）</h3>
+            <p class="muted">正式上架前會接上廣告與內購，目前按鈕只會呼叫預留函式。</p>
+            <button id="btn-iap-ads" class="secondary" type="button">移除廣告</button>
+            <button id="btn-iap-coins" class="secondary" type="button">購買金幣包</button>
+            <button id="btn-iap-diamonds" class="secondary" type="button">購買鑽石包</button>
+          </div>
+          <button id="btn-reset" class="danger" type="button">清除存檔</button>
+          <button id="btn-settings-back" class="secondary" type="button">返回</button>
+        </div>
+      </section>
+
+      <section id="screen-level" class="screen hidden">
+        <div class="panel level-panel">
+          <p class="eyebrow">升級</p>
+          <h2 id="level-title">選擇一項強化</h2>
+          <div id="level-choices" class="choices"></div>
+        </div>
+      </section>
+
+      <section id="screen-pause" class="screen hidden">
+        <div class="panel">
+          <h2>暫停</h2>
+          <button id="btn-resume" class="primary" type="button">繼續</button>
+          <button id="btn-quit" class="secondary" type="button">先回貓窩</button>
+        </div>
+      </section>
+
+      <section id="screen-end" class="screen hidden">
+        <div class="panel">
+          <p class="eyebrow" id="end-eyebrow">夜巡結束</p>
+          <h2 id="end-title">軟爪累趴了</h2>
+          <div class="stat-row end-stats">
+            <div><b id="end-time">00:00</b><span>存活</span></div>
+            <div><b id="end-kills">0</b><span>擊退</span></div>
+            <div><b id="end-level">1</b><span>等級</span></div>
+            <div><b id="end-coins">0</b><span>金幣</span></div>
+          </div>
+          <button id="btn-revive" class="secondary hidden" type="button">觀看廣告復活</button>
+          <button id="btn-revive-diamond" class="secondary hidden" type="button">花費鑽石復活</button>
+          <button id="btn-double" class="secondary" type="button">觀看廣告雙倍金幣</button>
+          <button id="btn-again" class="primary" type="button">再守一夜</button>
+          <button id="btn-end-menu" class="ghost" type="button">回貓窩</button>
+        </div>
+      </section>
+
+      <div id="toast" class="toast hidden" role="status"></div>
+    </div>
+  </body>
+</html>
