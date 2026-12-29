@@ -21,8 +21,8 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <title>軟爪守夜</title>
-    <script type="module" crossorigin src="/soft-paw-play/assets/index-DVWUjoql.js"></script>
-    <link rel="stylesheet" crossorigin href="/soft-paw-play/assets/index-DcNGonmP.css">
+    <script type="module" crossorigin src="/soft-paw-play/assets/index-DbSbHAIj.js"></script>
+    <link rel="stylesheet" crossorigin href="/soft-paw-play/assets/index-BSxHbjM6.css">
   </head>
   <body>
     <div id="app">
@@ -99,7 +99,7 @@
             </div>
             <button id="btn-checkin-back" class="close-btn" type="button" aria-label="關閉"><span data-icon="close"></span></button>
           </div>
-          <p class="muted">每天可領一次鑽石。獎勵逐日增加，第 7 天最多。缺席不會重置進度。</p>
+          <p class="muted">每天可領一次鑽石。第 7 天最多，缺席不會重置。</p>
           <div class="currency-pill diamond slim"><span data-icon="diamond"></span><b id="checkin-diamonds" class="stroke-num">0</b></div>
           <div id="checkin-grid" class="checkin-grid"></div>
           <button id="btn-claim-checkin" class="primary" type="button">領取今日獎勵</button>
@@ -124,6 +124,11 @@
             <button id="tab-weapon" class="slot-tab" type="button" data-slot="weapon">武器</button>
           </div>
           <div id="skin-grid" class="skin-grid"></div>
+          <div id="skin-pager" class="skin-pager">
+            <button id="btn-skin-prev" class="pager-btn" type="button">上一頁</button>
+            <span id="skin-page-label">1 / 1</span>
+            <button id="btn-skin-next" class="pager-btn" type="button">下一頁</button>
+          </div>
           <p id="skin-detail-name" class="item-name">奶油套裝</p>
           <p id="skin-detail-blurb" class="muted"></p>
           <p id="skin-detail-lock" class="lock-note"></p>
@@ -162,20 +167,28 @@
             <div class="currency-pill slim"><span data-icon="coin"></span><b id="hangar-coins" class="stroke-num">0</b></div>
             <div class="currency-pill diamond slim"><span data-icon="diamond"></span><b id="hangar-diamonds" class="stroke-num">0</b></div>
           </div>
-          <p class="muted">永久強化，下一局生效。</p>
-          <div class="exchange-panel">
-            <h3><span data-icon="diamond"></span>鑽石兌換金幣</h3>
-            <p class="muted">鑽石可換成金幣來買強化。大包匯率比較好。</p>
-            <div id="exchange-list" class="exchange-list"></div>
-            <div id="exchange-confirm" class="exchange-confirm hidden">
-              <p id="exchange-confirm-text"></p>
-              <div class="exchange-confirm-actions">
-                <button id="btn-exchange-ok" class="primary" type="button">確認兌換</button>
-                <button id="btn-exchange-cancel" class="secondary" type="button">取消</button>
+          <div class="slot-tabs hangar-tabs" role="tablist">
+            <button id="tab-upgrades" class="slot-tab current" type="button">強化</button>
+            <button id="tab-exchange" class="slot-tab" type="button">兌換</button>
+          </div>
+          <div id="hangar-upgrades" class="hangar-pane">
+            <p class="muted">永久強化，下一局生效。</p>
+            <div id="hangar-list" class="hangar-list"></div>
+          </div>
+          <div id="hangar-exchange" class="hangar-pane hidden">
+            <div class="exchange-panel">
+              <h3><span data-icon="diamond"></span>鑽石兌換金幣</h3>
+              <p class="muted">鑽石可換成金幣來買強化。大包匯率比較好。</p>
+              <div id="exchange-list" class="exchange-list"></div>
+              <div id="exchange-confirm" class="exchange-confirm hidden">
+                <p id="exchange-confirm-text"></p>
+                <div class="exchange-confirm-actions">
+                  <button id="btn-exchange-ok" class="primary" type="button">確認兌換</button>
+                  <button id="btn-exchange-cancel" class="secondary" type="button">取消</button>
+                </div>
               </div>
             </div>
           </div>
-          <div id="hangar-list" class="hangar-list"></div>
         </div>
       </section>
 
@@ -192,10 +205,12 @@
           <label class="toggle"><input id="opt-shake" type="checkbox" checked /> 畫面震動</label>
           <div class="shop-block">
             <h3>商店（預留接口）</h3>
-            <p class="muted">正式上架前會接上廣告與內購，目前按鈕只會呼叫預留函式。</p>
-            <button id="btn-iap-ads" class="secondary" type="button">移除廣告</button>
-            <button id="btn-iap-coins" class="secondary" type="button">購買金幣包</button>
-            <button id="btn-iap-diamonds" class="secondary" type="button">購買鑽石包</button>
+            <p class="muted">廣告與內購尚未接入，按鈕只會呼叫預留函式。</p>
+            <div class="shop-actions">
+              <button id="btn-iap-ads" class="secondary" type="button">移除廣告</button>
+              <button id="btn-iap-coins" class="secondary" type="button">金幣包</button>
+              <button id="btn-iap-diamonds" class="secondary" type="button">鑽石包</button>
+            </div>
           </div>
           <button id="btn-reset" class="danger" type="button">清除存檔</button>
         </div>
@@ -247,7 +262,7 @@
             </div>
             <button id="btn-quests-back" class="close-btn" type="button" aria-label="關閉"><span data-icon="close"></span></button>
           </div>
-          <p class="muted">每天依本地日期重置。進度可跨局累積，完成後再領鑽石。</p>
+          <p class="muted">每天重置。進度可跨局累積，完成後領鑽石。</p>
           <div id="quest-list" class="hangar-list"></div>
           <button id="btn-quest-chest" class="primary" type="button">全部完成寶箱</button>
         </div>
@@ -262,7 +277,7 @@
             </div>
             <button id="btn-achievements-back" class="close-btn" type="button" aria-label="關閉"><span data-icon="close"></span></button>
           </div>
-          <p class="muted">累計進度達成後可領鑽石。暮色套裝與月白套裝只能從成就解鎖。</p>
+          <div id="achievement-tabs" class="achieve-tabs"></div>
           <div id="achievement-list" class="hangar-list"></div>
         </div>
       </section>
